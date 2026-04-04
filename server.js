@@ -9,7 +9,9 @@ const mysql = require("mysql2");
 const app = express();
 app.use(express.json());
 
-app.use(cors());
+app.use(cors({
+  origin: 'http://frontend-visitors-system.vercel.app/'
+}));
 
 
 //Creating mysql connection
