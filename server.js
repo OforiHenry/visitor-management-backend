@@ -33,7 +33,11 @@ const db = mysql.createConnection({
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "root",
   database: process.env.DB_NAME || "minidb",
-  port: process.env.DB_PORT || 3306 // MySQL default is 3306
+  port: process.env.DB_PORT || 3306 ,// MySQL default is 3306
+  ssl: {
+    // This allows the connection even if you don't have the CA certificate file
+    rejectUnauthorized: false
+  }
 });
 
 db.connect((err) => {
